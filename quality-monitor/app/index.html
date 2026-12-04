@@ -354,7 +354,8 @@ td .ti div{overflow:hidden}td .ti b{font-weight:600;display:block;overflow:hidde
       <div class="grp fl">
         <div class="f full" id="w-issue"><label for="issue">Issue description <i>*</i></label><textarea id="issue" placeholder="What is wrong, where, how bad. e.g. RH front door flush out 2 mm"></textarea><div class="chips" id="issueChips"></div><span class="err" id="e-issue"></span></div>
         <div class="f" id="w-bay"><label for="bay">Bay <i>*</i></label><input id="bay" list="bayList" placeholder="e.g. Bay 12" autocomplete="off"><span class="err" id="e-bay"></span></div>
-        <div class="f" id="w-maker"><label for="maker">Made by (operator / PIC) <i>*</i></label><input id="maker" list="makerList" placeholder="Name or staff no." autocomplete="off"><span class="err" id="e-maker"></span></div>
+        <div class="f" id="w-pic"><label for="pic">PIC (follow up) <i>*</i></label><select id="pic"><option value="">Choose PIC</option><option>Khairul</option><option>Hashanan</option><option>Faizal</option><option>Sukri</option></select><span class="err" id="e-pic"></span></div>
+        <div class="f" id="w-maker"><label for="maker">Made by (operator) <i>*</i></label><input id="maker" list="makerList" placeholder="Name or staff no." autocomplete="off"><span class="err" id="e-maker"></span></div>
         <div class="f"><label for="date">Date &amp; time it happened</label><div class="dt2"><input id="date" type="date"><input id="time" type="time" aria-label="Time it happened"></div></div>
         <div class="f"><label for="vin">Body / VIN no.</label><input id="vin" placeholder="Optional" autocomplete="off"></div>
         <div class="f full"><label for="rem">Remarks / containment action</label><input id="rem" placeholder="Optional"></div>
@@ -412,13 +413,14 @@ td .ti div{overflow:hidden}td .ti b{font-weight:600;display:block;overflow:hidde
             <div class="fph"><b>Filters</b><button type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
             <div class="fg"><span class="fgl">Type</span><select id="rType" aria-label="Type"><option value="" data-s="All">All types</option><option value="TQO" data-s="TQO">TQO</option><option value="RT" data-s="Road test">Road test</option><option value="AM" data-s="After market">After market</option></select></div>
             <div class="fg"><span class="fgl">Sub</span><select id="rSub" aria-label="Sub"><option value="" data-s="All">All subs</option><option>IP</option><option>Door</option><option>Front Sub</option><option>Rear Sub</option></select></div>
+            <div class="fg"><span class="fgl">PIC</span><select id="rPic" aria-label="PIC"><option value="" data-s="All">All PIC</option><option>Khairul</option><option>Hashanan</option><option>Faizal</option><option>Sukri</option><option value="-" data-s="Not set">Not set</option></select></div>
             <div class="fg"><span class="fgl">Status</span><select id="rSt" aria-label="Status"><option value="" data-s="Any">Any status</option><option>Open</option><option>Closed</option></select></div>
             <div class="fpf"><button type="button" class="reset" id="rReset">Reset all</button><button type="button" class="btn" data-close>Show results</button></div>
           </div></div>
-        <button class="btn2" id="copyCsv" type="button"><svg class="i"><use href="#i-copy"/></svg><span>Copy CSV</span></button></div>
+        <button class="btn2" id="copyCsv" type="button"><svg class="i"><use href="#i-copy"/></svg><span>Copy CSV</span></button><button class="btn" id="xlsx" type="button" style="background:#107c41"><svg class="i"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="xlsxL">Excel report</span></button></div>
     </div>
     <div class="achips" id="achR"></div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Issue</th><th>Type</th><th>Sub</th><th>Bay</th><th>Made by</th><th>Date &amp; time</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Issue</th><th>Type</th><th>Sub</th><th>Bay</th><th>PIC</th><th>Made by</th><th>Date &amp; time</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
     <div id="rEmpty" hidden></div>
   </div>
 </section>
@@ -459,6 +461,7 @@ td .ti div{overflow:hidden}td .ti b{font-weight:600;display:block;overflow:hidde
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUBS=['IP','Door','Front Sub','Rear Sub'];
+const PICS=['Khairul','Hashanan','Faizal','Sukri'];
 const TN={TQO:'TQO finding',RT:'Road test rejection',AM:'After market issue'};
 const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const today=()=>ymd(new Date());
@@ -479,7 +482,7 @@ let type='TQO',sub='',photos=[],rows=[],assets=null,me=null,col=null,range=MON?'
 
 /* segmented filters replace native selects */
 const DOT={TQO:'var(--tqo)',RT:'var(--rt)',AM:'var(--am)',Open:'var(--rt)',Closed:'var(--ok)'};
-['fType','fSub','rType','rSub','rSt'].forEach(id=>{const sel=$(id),g=document.createElement('div');g.className='seg';g.setAttribute('role','group');g.setAttribute('aria-label',sel.getAttribute('aria-label'));
+['fType','fSub','rType','rSub','rSt','rPic'].forEach(id=>{const sel=$(id),g=document.createElement('div');g.className='seg';g.setAttribute('role','group');g.setAttribute('aria-label',sel.getAttribute('aria-label'));
   g.innerHTML=[...sel.options].map(o=>`<button type="button" data-v="${esc(o.value)}" aria-pressed="${o.selected}">${DOT[o.value]?`<i class="sd" style="--c:${DOT[o.value]}"></i>`:''}${esc(o.dataset.s||o.text)}</button>`).join('');
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.value=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.dispatchEvent(new Event('change'));sel.dispatchEvent(new Event('input'))};
   sel.hidden=true;sel.after(g);sel._g=g});
@@ -529,14 +532,14 @@ function drawThumbs(){const t=$('thumbs');t.hidden=!photos.length;$('dropTxt').h
   t.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(photos[+b.dataset.i].url);photos.splice(+b.dataset.i,1);drawThumbs()});preview()}
 function resetForm(keepBay){photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];drawThumbs();['issue','vin','rem','maker'].forEach(k=>$(k).value='');if(!keepBay)$('bay').value='';setSub('');$('date').value=today();timeSet=false;$('time').value=nowHM();preview()}
 $('clear').onclick=()=>resetForm(false);
-function validate(){let ok=true;const need=[['issue','Describe the issue'],['bay','Enter the bay'],['maker','Who made it?']];for(const [k,m] of need){const bad=!$(k).value.trim();$('w-'+k).classList.toggle('bad',bad);$('e-'+k).textContent=bad?m:'';if(bad&&ok){$(k).focus();ok=false}}if(!sub){$('e-sub').textContent='Pick a sub';if(ok)$('subs').scrollIntoView({block:'center'});ok=false}return ok}
+function validate(){let ok=true;const need=[['issue','Describe the issue'],['bay','Enter the bay'],['pic','Choose the PIC'],['maker','Who made it?']];for(const [k,m] of need){const bad=!$(k).value.trim();$('w-'+k).classList.toggle('bad',bad);$('e-'+k).textContent=bad?m:'';if(bad&&ok){$(k).focus();ok=false}}if(!sub){$('e-sub').textContent='Pick a sub';if(ok)$('subs').scrollIntoView({block:'center'});ok=false}return ok}
 $('f').onsubmit=async e=>{
   e.preventDefault();if(!validate())return;
   const btn=$('save');btn.disabled=true;$('saveL').textContent='Saving…';
   try{
     const ph=[];for(const p of photos){const t=await shrink(p.blob,360,.7);ph.push({full:await toData(p.blob),thumb:await toData(t)})}
     if(!timeSet)$('time').value=nowHM();
-    const rec={type,date:$('date').value||today(),time:$('time').value,issue:$('issue').value.trim(),sub,bay:$('bay').value.trim(),maker:$('maker').value.trim(),vin:$('vin').value.trim(),remarks:$('rem').value.trim()};
+    const rec={type,date:$('date').value||today(),time:$('time').value,issue:$('issue').value.trim(),sub,bay:$('bay').value.trim(),maker:$('maker').value.trim(),pic:$('pic').value,vin:$('vin').value.trim(),remarks:$('rem').value.trim()};
     let mini='';if(photos[0]){try{mini=await toData(await shrink(photos[0].blob,160,.6))}catch{}}
     const saved=await api('addIssue',rec,ph,mini);if(mini)TH[saved._id]=mini;rows=[saved].concat(rows.filter(r=>r._id!==saved._id));refresh();
     const undo=()=>api('deleteIssue',saved._id).then(()=>{rows=rows.filter(r=>r._id!==saved._id);refresh()}).catch(()=>toast('Could not undo'));
@@ -577,7 +580,7 @@ $('dPrev').onclick=()=>goDay(dayShift(selDay||today(),-1));$('dNext').onclick=()
 $('dPick').onchange=()=>goDay($('dPick').value);$('dToday').onclick=()=>goDay(today());
 ['fType','fSub'].forEach(k=>$(k).onchange=renderDash);
 $('fReset').onclick=()=>{range=DEF();selDay=today();dayFollow=true;syncRange();['fType','fSub'].forEach(k=>{$(k).value='';syncSeg($(k))});renderDash()};
-$('rReset').onclick=()=>{['rType','rSub','rSt'].forEach(k=>{$(k).value='';syncSeg($(k))});renderRecords()};
+$('rReset').onclick=()=>{['rType','rSub','rSt','rPic'].forEach(k=>{$(k).value='';syncSeg($(k))});renderRecords()};
 /* filter panels */
 let openP=null;
 function setP(btn,pan,on){if(!on&&openP!==pan)return;pan.classList.toggle('on',on);btn.setAttribute('aria-expanded',on);$('fscrim').classList.toggle('on',on);openP=on?pan:null;if(on)setTimeout(()=>pan.querySelector('.seg button[aria-pressed=true]')?.focus(),50);else btn.focus({preventScroll:true})}
@@ -654,21 +657,58 @@ function drawPareto(){if($('v-dashboard').hidden)return;const W=pF.clientWidth,H
 const figRO=new ResizeObserver(()=>{drawTrend();drawPareto()});figRO.observe(tF);figRO.observe(pF);
 
 /* records */
-['q','rType','rSub','rSt'].forEach(k=>$(k).oninput=renderRecords);
-function recF(){const q=norm($('q').value),t=$('rType').value,s=$('rSub').value,st=$('rSt').value;return rows.filter(r=>(!t||r.type===t)&&(!s||r.sub===s)&&(!st||(r.status==='Closed'?'Closed':'Open')===st)&&(!q||norm([r.issue,r.bay,r.maker,r.vin,r.remarks].join(' ')).includes(q)))}
-function renderRecords(){const f=recF();$('rReset').disabled=!$('rType').value&&!$('rSub').value&&!$('rSt').value;
-  chips($('achR'),$('fbR'),[{t:lab($('rType')),on:!!$('rType').value,c:DOT[$('rType').value]||'var(--tqo)',clear:clr('rType')},{t:lab($('rSub')),on:!!$('rSub').value,clear:clr('rSub')},{t:lab($('rSt')),on:!!$('rSt').value,c:$('rSt').value==='Closed'?'var(--ok)':'var(--rt)',clear:clr('rSt')}]);$('rCt').textContent=f.length+' of '+rows.length;
+['q','rType','rSub','rSt','rPic'].forEach(k=>$(k).oninput=renderRecords);
+function recF(){const q=norm($('q').value),t=$('rType').value,s=$('rSub').value,st=$('rSt').value,pc=$('rPic').value;return rows.filter(r=>(!pc||(pc==='-'?!PICS.includes(r.pic):r.pic===pc))&&(!t||r.type===t)&&(!s||r.sub===s)&&(!st||(r.status==='Closed'?'Closed':'Open')===st)&&(!q||norm([r.issue,r.bay,r.maker,r.pic,r.vin,r.remarks].join(' ')).includes(q)))}
+function renderRecords(){const f=recF();$('rReset').disabled=!$('rType').value&&!$('rSub').value&&!$('rSt').value&&!$('rPic').value;
+  chips($('achR'),$('fbR'),[{t:lab($('rType')),on:!!$('rType').value,c:DOT[$('rType').value]||'var(--tqo)',clear:clr('rType')},{t:lab($('rSub')),on:!!$('rSub').value,clear:clr('rSub')},{t:lab($('rSt')),on:!!$('rSt').value,c:$('rSt').value==='Closed'?'var(--ok)':'var(--rt)',clear:clr('rSt')},{t:lab($('rPic')),on:!!$('rPic').value,clear:clr('rPic')}]);$('rCt').textContent=f.length+' of '+rows.length;
   $('rEmpty').hidden=!!f.length;$('rEmpty').innerHTML=rows.length?emptyH('No records match these filters.'):emptyH('No records yet.',true);
-  $('tb').innerHTML=f.map(r=>`<tr data-id="${esc(r._id)}" tabindex="0"><td><div class="ti">${thumb(r)}<div><b>${esc(r.issue)}</b>${r.vin?`<small>VIN ${esc(r.vin)}</small>`:''}</div></div></td><td><span class="pill ${tyOf(r)}">${(tyOf(r)==='RT'?'Road test':tyOf(r)==='AM'?'After market':'TQO')}</span></td><td class="nw">${esc(r.sub)}</td><td>${esc(r.bay)}</td><td>${esc(r.maker)}</td><td class="nw">${esc(whenT(r))}</td><td><span class="pill ${r.status==='Closed'?'Closed':'Open'}">${r.status==='Closed'?'Closed':'Open'}</span></td></tr>`).join('')}
+  $('tb').innerHTML=f.map(r=>`<tr data-id="${esc(r._id)}" tabindex="0"><td><div class="ti">${thumb(r)}<div><b>${esc(r.issue)}</b>${r.vin?`<small>VIN ${esc(r.vin)}</small>`:''}</div></div></td><td><span class="pill ${tyOf(r)}">${(tyOf(r)==='RT'?'Road test':tyOf(r)==='AM'?'After market':'TQO')}</span></td><td class="nw">${esc(r.sub)}</td><td>${esc(r.bay)}</td><td>${esc(r.pic||'–')}</td><td>${esc(r.maker)}</td><td class="nw">${esc(whenT(r))}</td><td><span class="pill ${r.status==='Closed'?'Closed':'Open'}">${r.status==='Closed'?'Closed':'Open'}</span></td></tr>`).join('')}
 $('tb').onclick=e=>{const tr=e.target.closest('tr');if(tr)openDrw(tr.dataset.id)};
 $('tb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');if(tr)openDrw(tr.dataset.id)}};
-$('copyCsv').onclick=async()=>{const h=['Date','Time','Type','Issue','Sub','Bay','Made by','VIN','Remarks','Status'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[h.join(',')].concat(recF().map(r=>[r.date,r.time||'',TN[tyOf(r)],r.issue,r.sub,r.bay,r.maker,r.vin,r.remarks,r.status].map(q).join(','))).join('\n');try{await navigator.clipboard.writeText(csv);toast('Copied '+recF().length+' rows. Paste into Excel.')}catch{toast('Copy was blocked by the browser')}};
+/* Excel report (photos embedded; sheets: Summary, All Issues, one per PIC) */
+let XLP=null;function loadXL(){return XLP||(XLP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=()=>window.ExcelJS?res(window.ExcelJS):rej(new Error('Excel tool did not load'));s.onerror=()=>{XLP=null;s.remove();rej(new Error('Could not load the Excel tool. Check the connection.'))};document.head.appendChild(s)}))}
+function xlNote(){const p=[];[['rType','Type'],['rSub','Sub'],['rSt','Status'],['rPic','PIC']].forEach(([k,n])=>{const s=$(k);if(s.value)p.push(n+': '+(s.selectedOptions[0].dataset.s||s.selectedOptions[0].text))});if($('q').value.trim())p.push('Search: "'+$('q').value.trim()+'"');return p.length?' · Filter: '+p.join(', '):''}
+$('xlsx').onclick=async()=>{const list=recF();if(!list.length){toast('No records to put in the report');return}
+  const btn=$('xlsx'),L=$('xlsxL');btn.disabled=true;
+  try{L.textContent='Preparing…';const XL=await loadXL();
+    const ids=list.filter(r=>(r.photos||[]).length).map(r=>r._id),PHS={};
+    for(let i=0;i<ids.length;i+=20){L.textContent='Photos '+Math.min(i+20,ids.length)+'/'+ids.length;Object.assign(PHS,(await api('getReportPhotos',ids.slice(i,i+20)))||{})}
+    L.textContent='Building…';
+    const wb=new XL.Workbook();wb.creator='AAPICO AVEE Quality Monitor';wb.created=new Date();
+    const TY=['TQO','RT','AM'],TL={TQO:'TQO findings',RT:'Road test rejections',AM:'After market issues'},TC={TQO:'FF2F5BEA',RT:'FFE5484D',AM:'FFD97706'};
+    const thin={style:'thin',color:{argb:'FFD0D5DD'}},bd=row=>row.eachCell({includeEmpty:false},c=>{c.border={top:thin,left:thin,bottom:thin,right:thin}});
+    const head=row=>{row.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0B1D3F'}};c.alignment={vertical:'middle',wrapText:true};c.border={top:thin,left:thin,bottom:thin,right:thin}});row.height=22};
+    const picOf=r=>PICS.includes(r.pic)?r.pic:'Not set';
+    const groups=PICS.concat(list.some(r=>!PICS.includes(r.pic))?['Not set']:[]);
+    const cnt=l=>[...TY.map(t=>l.filter(r=>tyOf(r)===t).length),l.length,l.filter(r=>r.status!=='Closed').length,l.filter(r=>r.status==='Closed').length];
+    const S=wb.addWorksheet('Summary');S.columns=[{width:16},{width:12},{width:14},{width:16},{width:10},{width:10},{width:10}];
+    S.addRow(['AAPICO AVEE Quality Report']).font={bold:true,size:16};
+    S.addRow(['Generated '+new Date().toLocaleString()+' · '+list.length+' issues'+xlNote()]).font={color:{argb:'FF667085'}};
+    S.addRow([]);head(S.addRow(['PIC','TQO','Road test','After market','Total','Open','Closed']));
+    groups.forEach(g=>bd(S.addRow([g,...cnt(list.filter(r=>picOf(r)===g))])));
+    const tr=S.addRow(['Total',...cnt(list)]);tr.font={bold:true};bd(tr);
+    function detail(name,l){const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:1}]});
+      ws.columns=[['No',5],['Date',11],['Time',7],['Type',18],['Issue',42],['Sub',10],['Bay',10],['PIC',11],['Made by',16],['Body / VIN',15],['Status',8],['Remarks',28],['Photo 1',23],['Photo 2',23],['Photo 3',23]].map(([h,w])=>({header:h,width:w}));
+      head(ws.getRow(1));let no=0;
+      TY.forEach(t=>{const tl=l.filter(r=>tyOf(r)===t).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));if(!tl.length)return;
+        const sr=ws.addRow([TL[t]+' ('+tl.length+')']);ws.mergeCells(sr.number,1,sr.number,15);sr.getCell(1).font={bold:true,color:{argb:'FFFFFFFF'}};sr.getCell(1).fill={type:'pattern',pattern:'solid',fgColor:{argb:TC[t]}};sr.height=20;
+        tl.forEach(r=>{const ph=PHS[r._id]||[],cl=r.status==='Closed';
+          const row=ws.addRow([++no,r.date,r.time||'',TN[t],r.issue,r.sub,r.bay,r.pic||'',r.maker,r.vin||'',cl?'Closed':'Open',r.remarks||'']);
+          row.alignment={vertical:'top',wrapText:true};bd(row);row.getCell(11).font={bold:true,color:{argb:cl?'FF15803D':'FFE5484D'}};
+          if(ph.length){row.height=96;ph.slice(0,3).forEach((d,k)=>{const m=/^data:image\/(png|jpe?g|gif);base64,(.+)$/.exec(d||'');if(!m)return;const id=wb.addImage({base64:m[2],extension:m[1]==='png'?'png':m[1]==='gif'?'gif':'jpeg'});ws.addImage(id,{tl:{col:12+k+0.06,row:row.number-1+0.06},ext:{width:156,height:117},editAs:'oneCell'})})}})});
+      if(!no)ws.addRow(['','','','','No issues']);
+      ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}}
+    detail('All Issues',list);groups.forEach(g=>detail(g,list.filter(r=>picOf(r)===g)));
+    const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='Quality_Report_'+today()+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+    toast('Excel report downloaded · '+list.length+' issues')
+  }catch(e){toast((e&&e.message)||'Could not make the report')}finally{btn.disabled=false;L.textContent='Excel report'}};
+$('copyCsv').onclick=async()=>{const h=['Date','Time','Type','Issue','Sub','Bay','PIC','Made by','VIN','Remarks','Status'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[h.join(',')].concat(recF().map(r=>[r.date,r.time||'',TN[tyOf(r)],r.issue,r.sub,r.bay,r.pic||'',r.maker,r.vin,r.remarks,r.status].map(q).join(','))).join('\n');try{await navigator.clipboard.writeText(csv);toast('Copied '+recF().length+' rows. Paste into Excel.')}catch{toast('Copy was blocked by the browser')}};
 
 /* drawer */
 function openDrw(id){cur=rows.find(r=>r._id===id);if(!cur)return;fillDrw();$('scrim').classList.add('on');$('drw').classList.add('on');$('drw').setAttribute('aria-hidden','false');$('dX').focus()}
 function fillDrw(){const r=cur,cl=r.status==='Closed';$('dPill').innerHTML=`<span class="pill ${tyOf(r)}">${esc(TN[tyOf(r)])}</span>`;$('dSt').innerHTML=`<span class="pill ${cl?'Closed':'Open'}">${cl?'Closed':'Open'}</span>`;
   const ims=(r.photos||[]).map(p=>imgSrc(p,true)).filter(Boolean);
-  $('dB').innerHTML=`<h3>${esc(r.issue)}</h3>${ims.length?`<div class="gal">${ims.map(s=>`<img src="${esc(s)}" alt="Issue photo">`).join('')}</div>`:''}<dl class="kv"><dt>Sub</dt><dd>${esc(r.sub)}</dd><dt>Bay</dt><dd>${esc(r.bay)}</dd><dt>Made by</dt><dd>${esc(r.maker)}</dd><dt>Happened</dt><dd>${esc(whenT(r))}</dd>${r.vin?`<dt>Body / VIN</dt><dd>${esc(r.vin)}</dd>`:''}${r.remarks?`<dt>Remarks</dt><dd>${esc(r.remarks)}</dd>`:''}<dt>Keyed in</dt><dd>${r.createdAt?esc(new Date(r.createdAt).toLocaleString()):''}</dd></dl>`;
+  $('dB').innerHTML=`<h3>${esc(r.issue)}</h3>${ims.length?`<div class="gal">${ims.map(s=>`<img src="${esc(s)}" alt="Issue photo">`).join('')}</div>`:''}<dl class="kv"><dt>Sub</dt><dd>${esc(r.sub)}</dd><dt>Bay</dt><dd>${esc(r.bay)}</dd><dt>PIC</dt><dd>${esc(r.pic||'Not set')}</dd><dt>Made by</dt><dd>${esc(r.maker)}</dd><dt>Happened</dt><dd>${esc(whenT(r))}</dd>${r.vin?`<dt>Body / VIN</dt><dd>${esc(r.vin)}</dd>`:''}${r.remarks?`<dt>Remarks</dt><dd>${esc(r.remarks)}</dd>`:''}<dt>Keyed in</dt><dd>${r.createdAt?esc(new Date(r.createdAt).toLocaleString()):''}</dd></dl>`;
   $('dTog').textContent=cl?'Reopen issue':'Mark as closed';$('dTog').className='btn'+(cl?'':' ');$('dTog').style.background=cl?'':'var(--ok)';$('dDel').textContent='Delete';$('dDel').dataset.c=''}
 function closeDrw(){if(editing)endEdit();$('scrim').classList.remove('on');$('drw').classList.remove('on');$('drw').setAttribute('aria-hidden','true');cur=null}
 $('dX').onclick=closeDrw;$('scrim').onclick=closeDrw;
@@ -688,9 +728,10 @@ function startEdit(){const r=cur;if(!r)return;editing=true;ekeep=(r.photos||[]).
   <div class="f"><label for="e_issue">Issue description *</label><textarea id="e_issue"></textarea></div>
   <div class="row2"><div class="f"><label for="e_bay">Bay *</label><input id="e_bay" list="bayList"></div><div class="f"><label for="e_maker">Made by *</label><input id="e_maker" list="makerList"></div></div>
   <div class="row2"><div class="f"><label for="e_date">Date &amp; time</label><div class="dt2"><input id="e_date" type="date"><input id="e_time" type="time" aria-label="Time it happened"></div></div><div class="f"><label for="e_vin">Body / VIN no.</label><input id="e_vin"></div></div>
+  <div class="f"><label for="e_pic">PIC</label><select id="e_pic"><option value="">Not set</option>${PICS.map(x=>`<option>${x}</option>`).join('')}</select></div>
   <div class="f"><label for="e_rem">Remarks / containment action</label><input id="e_rem"></div>
   <div class="f"><label>Photos (up to 3)</label><div class="eph" id="eph"></div></div></div>`;
-  $('e_issue').value=r.issue||'';$('e_bay').value=r.bay||'';$('e_maker').value=r.maker||'';$('e_date').value=r.date||'';$('e_time').value=r.time||'';$('e_vin').value=r.vin||'';$('e_rem').value=r.remarks||'';
+  $('e_issue').value=r.issue||'';$('e_bay').value=r.bay||'';$('e_maker').value=r.maker||'';$('e_date').value=r.date||'';$('e_time').value=r.time||'';$('e_vin').value=r.vin||'';$('e_rem').value=r.remarks||'';$('e_pic').value=PICS.includes(r.pic)?r.pic:'';
   drawEph();['dDel','dEdit','dTog'].forEach(i=>$(i).hidden=true);['dCancel','dSave'].forEach(i=>$(i).hidden=false);$('e_issue').focus()}
 function endEdit(){editing=false;enew.forEach(p=>URL.revokeObjectURL(p.url));enew=[];['dDel','dEdit','dTog'].forEach(i=>$(i).hidden=false);['dCancel','dSave'].forEach(i=>$(i).hidden=true);$('dSave').disabled=false;$('dSave').textContent='Save changes'}
 $('dEdit').onclick=startEdit;
@@ -701,7 +742,7 @@ $('dB').addEventListener('click',e=>{if(!editing)return;const sb=e.target.closes
   if(e.target.closest('#eadd'))$('efile').click()});
 $('efile').onchange=async()=>{for(const f of [...$('efile').files]){if(ekeep.length+enew.length>=3)break;if(!f.type.startsWith('image/'))continue;try{const b=await shrink(f,1600,.82);enew.push({blob:b,url:URL.createObjectURL(b)})}catch{toast('Could not read that image')}}$('efile').value='';drawEph()};
 $('dSave').onclick=async()=>{if(!cur||!editing)return;const id=cur._id;
-  const rec={type:etype,sub:esub,issue:$('e_issue').value.trim(),bay:$('e_bay').value.trim(),maker:$('e_maker').value.trim(),date:$('e_date').value,time:$('e_time').value,vin:$('e_vin').value.trim(),remarks:$('e_rem').value.trim()};
+  const rec={type:etype,sub:esub,issue:$('e_issue').value.trim(),bay:$('e_bay').value.trim(),maker:$('e_maker').value.trim(),date:$('e_date').value,time:$('e_time').value,vin:$('e_vin').value.trim(),remarks:$('e_rem').value.trim(),pic:$('e_pic').value};
   if(!rec.issue||!rec.bay||!rec.maker||!rec.sub){toast('Issue, sub, bay and made by are required');return}
   const b=$('dSave');b.disabled=true;b.textContent='Saving…';
   try{const ph=[];for(const p of enew){const t=await shrink(p.blob,360,.7);ph.push({full:await toData(p.blob),thumb:await toData(t)})}
@@ -725,7 +766,7 @@ function boot(){let b=null;try{b=JSON.parse(localStorage.getItem('qm-cache')||'n
   setInterval(load,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastOk>15000)load()})}
 preview();drawThumbs();route();renderSide();boot();
 /* auto-update: reload when a newer version of this page is published */
-const APPV='20261126b';
+const APPV='20261204a';
 function checkUpdate(){if(document.hidden)return;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;let done='';try{done=sessionStorage.getItem('qm-upd')||''}catch{}if(done===m[1])return;
   const busy=editing||$('issue').value.trim()||photos.length||$('bay')===document.activeElement||$('maker')===document.activeElement;if(busy)return;try{sessionStorage.setItem('qm-upd',m[1])}catch{}location.reload()}).catch(()=>{})}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
