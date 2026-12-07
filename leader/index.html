@@ -32,13 +32,5 @@ if(d.nev==="nav"&&typeof d.url==="string"&&d.url.indexOf("https://script.google.
 /* Google shows a notice bar above the app for viewers who are not the owner; the page reports its own height and the frame is moved up by the difference, measured once (re-measuring would add the bar again when the inner page does not grow). */
 if(d.nev==="ih"&&d.h>0){var g=Math.round(f.getBoundingClientRect().height-d.h);if(!lk&&g>4&&g<220&&window.innerWidth<900){off=g;lk=1;fit()}}});})();
 </script>
-<div id="dbg" style="position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);z-index:9;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;padding:6px 8px;pointer-events:none"></div>
-<script>
-/* temporary readout for checking the top position on phones; disappears after 30 s */
-(function(){var D=document.getElementById("dbg"),f=document.querySelector("iframe"),t=document.getElementById("top"),L=[];
-addEventListener("message",function(e){var d=e.data;if(d&&d.nev==="ih"){L.push(Math.round(d.h)+"@"+Math.round(f.getBoundingClientRect().height));if(L.length>6)L.shift()}});
-function s(){var r=f.getBoundingClientRect();D.textContent="safe "+t.offsetHeight+" | frame top "+Math.round(r.top)+" h "+Math.round(r.height)+" | win "+innerWidth+"x"+innerHeight+" scr "+screen.width+"x"+screen.height+" sa "+(navigator.standalone?1:0)+" | ih: "+L.join(" ")}
-var k=setInterval(s,500);setTimeout(function(){clearInterval(k);D.remove()},30000);s()})();
-</script>
 </body>
 </html>
