@@ -22,7 +22,7 @@ iframe{position:fixed;left:0;top:env(safe-area-inset-top);width:100%;height:100%
 <div class="top" id="top"></div>
 <iframe src="https://script.google.com/macros/s/AKfycbwHwwk9KfNSEQgY-yusaHJdLsP2Kt6UQxKCATMGNIOd_8Df-KqRR_6QGsCV9nMGiPQK/exec" allow="fullscreen" title="NEV Leader"></iframe>
 <script>
-(function(){var f=document.querySelector("iframe"),t=document.getElementById("top"),off=0,lk=0,T0=Date.now();f.addEventListener("load",function(){T0=Date.now()});
+(function(){var f=document.querySelector("iframe"),t=document.getElementById("top"),off=0,lk=0,T0=Date.now(),LH=0;f.addEventListener("load",function(){T0=Date.now()});
 function fit(){var h=window.innerHeight;if(navigator.standalone){var L=window.matchMedia("(orientation: landscape)").matches,a=screen.width,b=screen.height;h=Math.max(h,L?Math.min(a,b):Math.max(a,b))}
 document.documentElement.style.height=document.body.style.height=h+"px";f.style.top=(t.offsetHeight-off)+"px";f.style.height=(h-t.offsetHeight+off)+"px"}
 fit();addEventListener("resize",fit);addEventListener("load",fit);[100,400,1000,2500].forEach(function(ms){setTimeout(fit,ms)});/* the clock area (safe-area) height is often 0 at the very first moment on iPhone, so measure again */addEventListener("orientationchange",function(){off=0;lk=0;setTimeout(fit,300)});
@@ -30,7 +30,7 @@ addEventListener("message",function(e){var d=e.data;if(!d||!d.nev)return;if(!/(^
 if(d.nev==="hello"&&e.source)e.source.postMessage({nev:"shell"},"*");
 if(d.nev==="nav"&&typeof d.url==="string"&&d.url.indexOf("https://script.google.com/macros/s/AKfycbwHwwk9KfNSEQgY-yusaHJdLsP2Kt6UQxKCATMGNIOd_8Df-KqRR_6QGsCV9nMGiPQK/")===0)f.src=d.url;
 /* Google shows a notice bar above the app for viewers who are not the owner; the page reports its own height and the frame is moved up by the difference, measured once (re-measuring would add the bar again when the inner page does not grow). */
-if(d.nev==="ih"&&d.h>0&&Date.now()-T0>1200){var g=Math.round(f.getBoundingClientRect().height-d.h);if(!lk&&g>4&&g<220&&window.innerWidth<900){off=g;lk=1;fit()}}});})();
+if(d.nev==="ih"&&d.h>0&&Date.now()-T0>1200){var st=Math.abs(d.h-LH)<2;LH=d.h;if(st)var g=Math.round(f.getBoundingClientRect().height-d.h);if(!lk&&g>4&&g<220&&window.innerWidth<900){off=g;lk=1;fit()}}});})();
 </script>
 </body>
 </html>
