@@ -21,8 +21,8 @@
    COLOUR and TYPE: neutral surface, white cards, ink; TQO #2f5bea, RT #e5484d, signal yellow #f5c400 only for focus/attention; Inter Tight + Inter
    LAYOUT: sidebar app shell above 900px, bottom tab bar on phones; 12-col card grid */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f5f7,#0d0f13);--card:light-dark(#ffffff,#161920);--sunk:light-dark(#f0f1f4,#1d2129);--ink:light-dark(#0b1d3f,#eef0f4);--ink2:light-dark(#3b414c,#c3c8d1);--mut:light-dark(#6b7280,#8b92a0);--line:light-dark(#e6e8ec,#262a33);--line2:light-dark(#d5d9e0,#323844);
---tqo:light-dark(#0a6fe8,#5aa2ff);--tqo-s:light-dark(#e8f1fe,#13274a);--rt:light-dark(#e5484d,#ff6b70);--rt-s:light-dark(#fdecec,#3a1c1f);--am:light-dark(#7c3aed,#a78bfa);--am-s:light-dark(#f1ebfe,#2a1f45);--ok:light-dark(#18794e,#4cc38a);--ok-s:light-dark(#e6f6ee,#14301f);--sig:#f5c400;
+--bg:light-dark(#f4f5f7,#0d0f13);--card:light-dark(#ffffff,#161920);--sunk:light-dark(#f0f1f4,#1d2129);--ink:light-dark(#0b1d3f,#eef0f4);--ink2:light-dark(#3b414c,#c3c8d1);--mut:light-dark(#5b6472,#9aa1ae);--line:light-dark(#e6e8ec,#262a33);--line2:light-dark(#d5d9e0,#323844);
+--tqo:light-dark(#0a6fe8,#4a90f0);--tqo-s:light-dark(#e8f1fe,#13274a);--rt:light-dark(#d93a40,#ee5d62);--rt-s:light-dark(#fdecec,#3a1c1f);--am:light-dark(#7c3aed,#9b7bf0);--am-s:light-dark(#f1ebfe,#2a1f45);--ok:light-dark(#18794e,#4cc38a);--ok-s:light-dark(#e6f6ee,#14301f);--sig:#f5c400;--heat:light-dark(#0b1d3f,#8fb4ee);--heat-on:light-dark(#ffffff,#0d0f13);
 --r:14px;--sh:0 1px 2px rgb(16 24 40/.05),0 1px 3px rgb(16 24 40/.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -239,6 +239,35 @@ kbd{font:11px Inter;border:1px solid var(--line2);border-bottom-width:2px;border
 .age{font-size:12px;font-weight:600;color:var(--rt);white-space:nowrap}
 .empty{display:grid;justify-items:center;gap:8px;text-align:center;padding:36px 16px;color:var(--mut);font-size:14px}
 .empty .ei{width:46px;height:46px;border-radius:50%;background:var(--sunk);display:grid;place-items:center}
+/* dashboard: reads like a shift handover. Sentence first, then what needs a person, then the patterns */
+.dhead{display:flex;gap:16px 24px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.dhead h1{font-size:clamp(26px,3.4vw,42px);line-height:1.12;max-width:30ch}
+.dhead .fwrap{flex:none}.dhead .hi{margin:0 0 6px;color:var(--mut);font-size:15px}.dhead .say{margin:10px 0 0;font-size:16px;color:var(--ink2);max-width:62ch}
+.dbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+.dbar .daynav{margin:0}.dbar .seg button{min-height:42px;padding:7px 14px}.dbar .dnb,.dbar .daynav input,.dbar .btn2{min-height:44px}.dbar .dnb{width:44px}
+.dbar .upd{margin-left:auto;font-size:13px;color:var(--mut)}
+.derr{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:16px;border-radius:12px;background:var(--rt-s);font-size:14px}.derr[hidden]{display:none}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;overflow:hidden;margin-bottom:14px}
+.st{border:0;background:none;text-align:left;padding:18px 20px;display:grid;gap:2px;align-content:start;border-left:1px solid var(--line)}.st:first-child{border-left:0}
+button.st:hover{background:var(--sunk)}.st[aria-pressed=true]{background:var(--sunk);box-shadow:inset 0 -3px var(--c)}.st:focus-visible{outline-offset:-4px}
+.st .l{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink2)}.st .l i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.st .num{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.02em}.st small{font-size:13px;color:var(--mut)}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0}.prog i{display:block;height:100%;background:var(--ok)}
+@media(max-width:700px){.dg .card-h{flex-wrap:wrap}.st .l{font-size:13px;gap:6px;align-items:flex-start;min-height:36px;line-height:1.35}.st .l i{margin-top:4px}.td{gap:12px}.td .old{grid-column:2;margin-top:-8px}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.st{padding:14px 16px}.st:nth-child(3){border-left:0}.st:nth-child(n+3){border-top:1px solid var(--line)}.dhead{margin-bottom:14px}.dhead .fbtn span:not(.fbadge){display:none}.dbar .seg{width:100%}.dbar .seg button{flex:1 0 auto;justify-content:center;padding:7px 8px}.dbar .upd{margin-left:0}.dbar .daynav{width:100%}.dbar .daynav input{flex:1}}
+.c7{grid-column:span 7}.c5{grid-column:span 5}@media(max-width:1100px){.c7,.c5{grid-column:span 12}}
+.dg .card[hidden],.strip[hidden]{display:none}.dg .c12{grid-column:span 12}.dg .lg span{white-space:nowrap}.dg h2{font-size:18px}.dg .why{margin:4px 0 16px;font-size:14px;color:var(--mut)}
+.todo{display:grid}.td{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:12px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.td:first-child{border-top:0}.td:hover{background:var(--sunk)}.td img,.td .np{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--sunk);display:grid;place-items:center;color:var(--mut)}
+.td b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35}.td small{display:block;margin-top:3px;font-size:13px;color:var(--mut)}.td .old{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.more{justify-content:center;margin-top:12px;min-height:44px}
+.bars{display:grid;gap:4px}.br{display:grid;gap:6px;width:calc(100% + 16px);margin:0 -8px;padding:8px;border:0;border-radius:10px;background:none;text-align:left;min-height:44px}button.br:hover{background:var(--sunk)}
+.br .t{display:flex;justify-content:space-between;gap:12px;font-size:14px}.br .t span:first-child{font-weight:600;overflow-wrap:anywhere}.br .t span:last-child{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .b{display:flex;gap:2px;height:10px}.br .b i{display:block;border-radius:2px;min-width:3px}.br .b i:last-child{border-radius:2px 4px 4px 2px}
+.calm{text-align:center;padding:36px 20px}.calm h2{font-size:20px}.calm p{margin:8px auto 18px;color:var(--mut);max-width:46ch}.calm .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.calm .btn2{min-height:46px;color:var(--ink);text-decoration:none}.mon .calm a{display:none}
+#heat button.x{border:0;min-height:40px;width:100%;font-size:14px}#heat .x{height:40px}#heat .b{font-size:13px}#heat .h{font-size:13px}
+.tbl{margin-top:12px;font-size:13px}.tbl summary{cursor:pointer;color:var(--mut);min-height:32px;font-weight:600}.tbl div{max-height:260px;overflow:auto}.tbl td,.tbl th{padding:7px 10px;font-size:13px}.tbl tbody tr{cursor:default}
+.dload .strip,.dload .dg,.dload .say,.dload .hi{visibility:hidden}
+@media(min-width:1700px){main{max-width:1640px}.dg h2{font-size:21px}.td b{font-size:18px}.td small,.td .old,.br .t,.dg .why,.st small{font-size:15px}.st .l{font-size:16px}.st .num{font-size:52px}}
 /* records */
 .rt{padding:0;position:relative;z-index:3}.rt .scroll{border-radius:0 0 var(--r) var(--r)}
 .rbar{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -378,26 +407,28 @@ td .ti div{overflow:hidden}td .ti b{font-weight:600;display:block;overflow:hidde
 </section>
 
 <section id="v-dashboard" hidden>
-  <div class="ph"><div><h1 id="headline">Quality dashboard</h1><p id="subline">Trends across TQO findings, road test rejections and after market issues.</p></div>
-    <div class="fwrap"><button type="button" class="fbtn" id="fBtnD" aria-expanded="false" aria-controls="fpD"><svg class="i"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filters<span class="fbadge" id="fbD" hidden></span></button>
+  <div class="dhead"><div><p class="hi" id="hi"></p><h1 id="headline" aria-live="polite">Getting the latest issues…</h1><p class="say" id="subline"></p></div>
+    <div class="fwrap"><button type="button" class="fbtn" id="fBtnD" aria-label="Filters" aria-expanded="false" aria-controls="fpD"><svg class="i"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filters</span><span class="fbadge" id="fbD" hidden></span></button>
       <div class="fpanel" id="fpD" role="dialog" aria-label="Dashboard filters">
         <div class="fph"><b>Filters</b><button type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-        <div class="fg"><span class="fgl">Period</span><div class="seg" id="range"><button data-d="day" aria-pressed="false">Day</button><button data-d="7" aria-pressed="false">7D</button><button data-d="30" aria-pressed="true">30D</button><button data-d="90" aria-pressed="false">90D</button><button data-d="0" aria-pressed="false">All</button></div></div>
         <div class="fg"><span class="fgl">Type</span><select id="fType" aria-label="Type"><option value="" data-s="All">All types</option><option value="TQO" data-s="TQO">TQO only</option><option value="RT" data-s="Road test">Road test only</option><option value="AM" data-s="After market">After market only</option></select></div>
         <div class="fg"><span class="fgl">Sub</span><select id="fSub" aria-label="Sub"><option value="" data-s="All">All subs</option><option>IP</option><option>Door</option><option>Front Sub</option><option>Rear Sub</option></select></div>
         <div class="fpf"><button type="button" class="reset" id="fReset">Reset all</button><button type="button" class="btn" data-close>Show results</button></div>
       </div></div>
   </div>
+  <div class="derr" id="derr" role="alert" hidden><span id="derrT"></span><button type="button" class="btn2" id="derrB">Try again</button></div>
+  <div class="dbar"><div class="seg" id="range" role="group" aria-label="Period"><button data-d="day" aria-pressed="false">Day</button><button data-d="7" aria-pressed="false">7 days</button><button data-d="30" aria-pressed="true">30 days</button><button data-d="90" aria-pressed="false">90 days</button><button data-d="0" aria-pressed="false">All</button></div>
+  <div class="daynav" id="daynav" hidden><button type="button" class="dnb" id="dPrev" aria-label="Previous day"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><input type="date" id="dPick" aria-label="Day"><button type="button" class="dnb" id="dNext" aria-label="Next day"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="btn2" id="dToday">Back to today</button></div><span class="upd" id="upd"></span></div>
   <div class="achips" id="achD"></div>
-  <div class="daynav" id="daynav" hidden><button type="button" class="dnb" id="dPrev" aria-label="Previous day"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><input type="date" id="dPick" aria-label="Day"><button type="button" class="dnb" id="dNext" aria-label="Next day"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="btn2" id="dToday">Today</button><span class="dlab" id="dLab"></span></div>
-  <div class="kpis" id="kpis"></div>
+  <div class="card strip" id="kpis"></div>
   <div class="dg">
-    <div class="card c8"><div class="card-h"><h2 id="trendT">Daily trend</h2><div class="lg"><span><i style="background:var(--tqo)"></i>TQO</span><span><i style="background:var(--rt)"></i>Road test</span><span><i style="background:var(--am)"></i>After market</span></div></div><div class="fig" id="trend"><svg></svg><div class="tip"></div></div></div>
-    <div class="card c4"><div class="card-h"><h2>By sub</h2><span>share of issues</span></div><div class="hb" id="bSub"></div></div>
-    <div class="card c6"><div class="card-h"><h2>Pareto of issues</h2><span>top defects · cumulative %</span></div><div class="fig" id="pareto"><svg></svg><div class="tip"></div></div></div>
-    <div class="card c6"><div class="card-h"><h2>Bay × sub heatmap</h2><span>where issues concentrate</span></div><div class="hm" id="heat"></div></div>
-    <div class="card c6"><div class="card-h"><h2>Top PIC</h2><span>issues per PIC</span></div><div class="hb" id="bMaker"></div></div>
-    <div class="card c6"><div class="card-h"><h2>Needs action</h2><span>oldest open issues</span></div><div class="act" id="act"></div></div>
+    <div class="card c7"><h2>Needs someone's attention</h2><p class="why" id="actW"></p><div class="todo" id="act"></div></div>
+    <div class="card c5"><h2>Who has open issues</h2><p class="why">Every issue still open, by PIC. Tap a name to see them.</p><div class="bars" id="bMaker"></div></div>
+    <div class="card c12 calm" id="calm" hidden></div>
+    <div class="card c7" data-p><div class="card-h"><h2 id="trendT">When issues came in</h2><div class="lg"><span><i style="background:var(--tqo)"></i>TQO</span><span><i style="background:var(--rt)"></i>Road test</span><span><i style="background:var(--am)"></i>After market</span></div></div><div class="fig" id="trend"><svg role="img" aria-label="Issues over time, full numbers in the table below"></svg><div class="tip"></div></div><details class="tbl"><summary>See the numbers</summary><div id="trendN"></div></details></div>
+    <div class="card c5" data-p><h2>Which sub they came from</h2><p class="why">Tap a sub to look at it alone.</p><div class="bars" id="bSub"></div></div>
+    <div class="card c7" id="repC" hidden><h2>Issues that keep coming back</h2><p class="why" id="repW"></p><div class="bars" id="rep"></div></div>
+    <div class="card c5" id="heatC" data-p><h2>Where they happen</h2><p class="why">Stronger colour means more issues. Tap a number to see them.</p><div class="hm" id="heat"></div></div>
   </div>
 </section>
 
@@ -599,62 +630,80 @@ function base(){const ty=$('fType').value,sb=$('fSub').value;return rows.filter(
 function inRange(a,from,to){return a.filter(r=>r.date>=from&&r.date<=to)}
 function span(){if(range)return range;const ds=rows.map(r=>r.date).filter(Boolean).sort();if(!ds.length)return 30;return Math.min(365,Math.max(7,Math.round((Date.now()-new Date(ds[0]+'T00:00'))/864e5)+1))}
 function dayKeys(n){const k=[];for(let i=n-1;i>=0;i--)k.push(shift(-i));return k}
-function spark(vals,c){const mx=Math.max(1,...vals),n=vals.length;const p=vals.map((v,i)=>`${(i/(Math.max(1,n-1))*100).toFixed(2)},${(28-v/mx*24).toFixed(2)}`).join(' ');return `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,30 ${p} 100,30" fill="color-mix(in srgb,${c} 14%,transparent)" stroke="none"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+let ready=false;
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const plu=(n,w)=>n+' '+w+(n===1?'':'s'),isOpen=r=>r.status!=='Closed';
+const longD=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const daysOld=r=>r.date?Math.max(0,Math.round((new Date(today()+'T00:00')-new Date(r.date+'T00:00'))/864e5)):0;
+const oldT=n=>n?`Open ${plu(n,'day')}`:'New today';
+const bayT=b=>/^\d/.test(b||'')?'Bay '+b:b||'';
+const TC={TQO:'var(--tqo)',RT:'var(--rt)',AM:'var(--am)'},TK=['TQO','RT','AM'],TL2={TQO:'TQO',RT:'Road test',AM:'After market'};
+const bar=(x,mx)=>`<span class="b">${TK.map(t=>x[t]?`<i style="width:${x[t]/mx*100}%;background:${TC[t]}"></i>`:'').join('')}</span>`;
+function pickF(k,v){$(k).value=$(k).value===v?'':v;syncSeg($(k));renderDash()}
+function toRec(o){['rType','rSub','rSt','rPic'].forEach(k=>{$(k).value=o[k]||'';syncSeg($(k))});$('q').value=o.q||'';location.hash='records'}
 function renderDash(){
+  const v=$('v-dashboard');v.classList.toggle('dload',!ready);if(!ready)return;
   const isDay=range==='day';if(isDay&&(dayFollow||!selDay))selDay=today();
-  $('daynav').hidden=!isDay;if(isDay){$('dPick').value=selDay;$('dPick').max=today();$('dNext').disabled=selDay>=today();$('dToday').hidden=selDay===today();$('dLab').textContent=selDay===today()?'Today':new Date(selDay+'T00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})}
-  $('trendT').textContent=isDay?'Issues by hour it happened':'Daily trend';
-  $('fReset').disabled=range===DEF()&&!$('fType').value&&!$('fSub').value;
-  chips($('achD'),$('fbD'),[{t:isDay?(selDay===today()?'Today':fmtD(selDay)):range?'Last '+range+' days':'All time',on:range!==DEF(),fix:!isDay,clear:()=>document.querySelector('#range button[data-d="'+DEF()+'"]').click()},{t:lab($('fType')),on:!!$('fType').value,c:DOT[$('fType').value]||'var(--tqo)',clear:clr('fType')},{t:lab($('fSub')),on:!!$('fSub').value,clear:clr('fSub')}]);
-  const n=isDay?1:span(),b=base();let f,prev,keys,bucketOf;
-  if(isDay){f=b.filter(r=>r.date===selDay);prev=b.filter(r=>r.date===dayShift(selDay,-1));keys=[...Array(24).keys()];bucketOf=hrOf}
-  else{const from=shift(-(n-1)),to=today();f=range?inRange(b,from,to):b;prev=range?inRange(b,shift(-(2*n-1)),shift(-n)):null;keys=dayKeys(n);bucketOf=r=>r.date}
-  const daily=(a,fn)=>keys.map(k=>a.filter(r=>bucketOf(r)===k&&fn(r)).length);
-  const K=[['Total issues',r=>true,'var(--ink)'],['TQO findings',r=>tyOf(r)==='TQO','var(--tqo)'],['Road test rejections',r=>tyOf(r)==='RT','var(--rt)'],['After market issues',r=>tyOf(r)==='AM','var(--am)'],['Still open',r=>r.status!=='Closed','var(--sig)']];
-  $('kpis').innerHTML=K.map(([l,fn,c],i)=>{const v=f.filter(fn).length;let d='';if(prev&&i<4){const p=prev.filter(fn).length;if(!p&&!v)d='<span class="d eq">no change</span>';else if(!p)d='<span class="d up">new vs prev.</span>';else{const pc=Math.round((v-p)/p*100);d=`<span class="d ${pc>0?'up':pc<0?'dn':'eq'}">${pc>0?'▲':pc<0?'▼':''} ${Math.abs(pc)}% ${isDay?'vs previous day':'vs prev. '+n+'d'}</span>`}}else if(i===4)d=`<span class="d eq">${f.length?Math.round(v/f.length*100):0}% ${isDay?'of the day':'of period'}</span>`;else d='<span class="d eq">all time</span>';
-    return `<div class="card kpi" style="--c:${c}"><div class="lb"><i></i>${l}</div><div class="num">${v}</div>${d}${spark(daily(f,fn),c)}</div>`}).join('');
-  const bySub=group(f,'sub');
-  if(f.length){const top=bySub[0];$('headline').textContent=`${top.k} accounts for ${Math.round(top.t/f.length*100)}% of issues`;$('subline').textContent=`${f.length} issue${f.length===1?'':'s'} ${isDay?(selDay===today()?'today':'on '+fmtD(selDay)):range?'in the last '+n+' days':'in all time'} · ${f.filter(r=>r.status!=='Closed').length} still open`}
-  else{$('headline').textContent=isDay?(selDay===today()?'No issues today':'No issues on '+fmtD(selDay)):'Quality dashboard';$('subline').textContent=isDay?'Nothing keyed in for this day.':'No issues in this period yet.'}
-  const mxS=Math.max(1,...bySub.map(x=>x.t));
-  $('bSub').innerHTML=f.length?SUBS.map(s=>bySub.find(x=>x.k===s)||{k:s,TQO:0,RT:0,AM:0,t:0}).sort((a,b)=>b.t-a.t).map(x=>`<div class="hr"><div class="tp"><span>${esc(x.k)}</span><span>${x.t} · ${f.length?Math.round(x.t/f.length*100):0}%</span></div><div class="tr">${x.TQO?`<span style="width:${x.TQO/mxS*100}%;background:var(--tqo)"></span>`:''}${x.RT?`<span style="width:${x.RT/mxS*100}%;background:var(--rt)"></span>`:''}${x.AM?`<span style="width:${x.AM/mxS*100}%;background:var(--am)"></span>`:''}</div></div>`).join(''):emptyH('No data yet',true);
-  const mk=group(f,'maker').slice(0,6),mxM=Math.max(1,...mk.map(x=>x.t));
-  $('bMaker').innerHTML=mk.length?mk.map(x=>`<div class="hr"><div class="tp"><span>${esc(x.k)}</span><span>${x.t} issue${x.t>1?'s':''} · ${x.open} open</span></div><div class="tr">${x.TQO?`<span style="width:${x.TQO/mxM*100}%;background:var(--tqo)"></span>`:''}${x.RT?`<span style="width:${x.RT/mxM*100}%;background:var(--rt)"></span>`:''}${x.AM?`<span style="width:${x.AM/mxM*100}%;background:var(--am)"></span>`:''}</div></div>`).join(''):emptyH('No data yet');
-  const bays=group(f,'bay').slice(0,8),mxH=Math.max(1,...bays.flatMap(bb=>SUBS.map(s=>f.filter(r=>r.bay===bb.k&&r.sub===s).length)));
-  $('heat').innerHTML=bays.length?`<div class="r"><span></span>${SUBS.map(s=>`<span class="h">${s.replace(' Sub','')}</span>`).join('')}</div>`+bays.map(bb=>`<div class="r"><span class="b" title="${esc(bb.k)}">${esc(bb.k)}</span>${SUBS.map(s=>{const v=f.filter(r=>r.bay===bb.k&&r.sub===s).length,p=v?Math.round(12+v/mxH*78):0;return `<span class="x" style="background:${v?`color-mix(in srgb,var(--rt) ${p}%,var(--sunk))`:'var(--sunk)'};color:${p>50?'#fff':'var(--ink2)'}" title="${esc(bb.k)} · ${s}: ${v}">${v||''}</span>`}).join('')}</div>`).join(''):emptyH('No data yet');
-  const op=f.filter(r=>r.status!=='Closed').sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).slice(0,5);
-  $('act').innerHTML=op.length?op.map(r=>`<button type="button" class="ar" data-id="${esc(r._id)}"><div><div class="l1">${esc(r.issue)}</div><div class="l2"><span class="pill ${tyOf(r)}">${(tyOf(r)==='RT'?'Road test':tyOf(r)==='AM'?'After market':'TQO')}</span> ${esc(r.sub)} · ${esc(r.bay)} · ${esc(r.maker)}</div></div><span class="age">${r.createdAt?'open '+ago(r.createdAt):''}</span></button>`).join(''):`<div class="empty"><div class="ei"><svg class="i"><use href="#i-check"/></svg></div>All issues closed.</div>`;
-  dash={f,keys,bucketOf,isDay};drawTrend();drawPareto();
+  const now=isDay&&selDay===today(),ty=$('fType').value,sb=$('fSub').value;
+  $('daynav').hidden=!isDay;if(isDay){$('dPick').value=selDay;$('dPick').max=today();$('dNext').disabled=now;$('dToday').hidden=now}
+  $('fReset').disabled=range===DEF()&&!ty&&!sb;
+  chips($('achD'),$('fbD'),[{t:lab($('fType')),on:!!ty,c:DOT[ty]||'var(--tqo)',clear:clr('fType')},{t:lab($('fSub')),on:!!sb,clear:clr('fSub')}]);
+  const n=isDay?1:span(),cut=a=>isDay?a.filter(r=>r.date===selDay):range?inRange(a,shift(-(n-1)),today()):a,cutP=a=>isDay?a.filter(r=>r.date===dayShift(selDay,-1)):range?inRange(a,shift(-(2*n-1)),shift(-n)):null;
+  const first=rows.reduce((m,r)=>r.date&&r.date<m?r.date:m,'9999'),cmp=first<=(isDay?dayShift(selDay,-1):shift(-(2*n-1)));
+  const all=base(),f=cut(all),prev=cutP(all),open=f.filter(isOpen).length,back=all.filter(isOpen).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.createdAt||0)-(b.createdAt||0));
+  /* the sentence */
+  const h=new Date().getHours(),when=isDay?(now?'today':'on '+longD(selDay)):range?'in the last '+n+' days':'so far',before=now?'yesterday':isDay?'the day before':'the '+n+' days before';
+  $('hi').textContent=`Good ${h>=5&&h<12?'morning':h>=12&&h<18?'afternoon':'evening'}. It's ${longD(today())}.`;
+  $('headline').textContent=!f.length?(now?'No issues keyed in yet today':'No issues '+when):`${plu(f.length,'issue')} ${when}, ${open?(open===f.length?(open===1?'and it is still open':'all still open'):open+' still open'):(f.length===1?'now closed':'all closed')}`;
+  const top=group(f,'sub')[0],say=[];
+  if(prev&&cmp)say.push(isDay?(prev.length?`${prev.length} came in ${before}.`:`None came in ${before}.`):prev.length===f.length?`Same as ${before}.`:`${Math.abs(f.length-prev.length)} ${f.length>prev.length?'more':'fewer'} than ${before}.`);
+  if(f.length>2&&!sb)say.push(`${top.t===f.length?'All':top.t+' of the '+f.length} came from ${top.k}.`);
+  $('subline').textContent=say.join(' ');
+  /* counts by type; tapping one filters the page */
+  const noT=rows.filter(r=>!sb||r.sub===sb),cT=cut(noT),pT=cutP(noT),done=f.length-open;
+  put('kpis',TK.map(t=>{const c=cT.filter(r=>tyOf(r)===t).length;return `<button type="button" class="st" data-t="${t}" style="--c:${TC[t]}" aria-pressed="${ty===t}"><span class="l"><i></i>${{TQO:'TQO findings',RT:'Road test rejections',AM:'After market issues'}[t]}</span><span class="num">${c}</span>${pT&&cmp?`<small>${pT.filter(r=>tyOf(r)===t).length} ${isDay?'':'in '}${before}</small>`:''}</button>`}).join('')+`<div class="st" style="--c:var(--ok)"><span class="l"><i></i>Closed</span><span class="num">${done}</span>${f.length?`<span class="prog"><i style="width:${done/f.length*100}%"></i></span><small>of ${plu(f.length,'issue')}</small>`:'<small>nothing to close</small>'}</div>`);
+  /* quiet period */
+  $('kpis').hidden=!f.length&&!ty;
+  const last=all.reduce((m,r)=>r.date>m&&r.date<=today()&&(!isDay||r.date<selDay)?r.date:m,'');
+  $('calm').hidden=!!f.length;document.querySelectorAll('#v-dashboard [data-p]').forEach(c=>c.hidden=!f.length);
+  put('calm',f.length?'':`<h2>${now?'Quiet so far':'Nothing was keyed in'}</h2><p>${last?'The last issue before this was on '+longD(last)+'.':'There are no earlier issues for this view.'}</p><div class="row">${last?`<button type="button" class="btn2" data-day="${last}">See ${fmtD(last)}</button>`:''}<button type="button" class="btn2" data-week>See the last 7 days</button><a class="btn2" href="#key-in">Key in an issue</a></div>`);
+  /* open issues, any date */
+  $('actW').textContent=back.length?`${plu(back.length,'issue')} still open from any day, oldest first.`:'';
+  put('act',back.length?back.slice(0,5).map(r=>`<button type="button" class="td" data-id="${esc(r._id)}">${thumb(r)}<span><b>${esc(r.issue)}</b><small>${esc(TL2[tyOf(r)])}, ${esc(r.sub)}, ${esc(bayT(r.bay))}. PIC: ${esc(r.maker)}</small></span><span class="old">${oldT(daysOld(r))}</span></button>`).join('')+(back.length>5?`<button type="button" class="btn2 more" data-all>See all ${back.length} open issues</button>`:''):`<div class="empty"><div class="ei"><svg class="i"><use href="#i-check"/></svg></div>Every issue is closed. Nice work, everyone.</div>`);
+  const mk=group(back,picOf),mm=Math.max(1,...mk.map(x=>x.t));
+  put('bMaker',mk.length?mk.map(x=>`<button type="button" class="br" data-pic="${esc(x.k)}"><span class="t"><span>${esc(x.k)}</span><span>${x.t} open</span></span>${bar(x,mm)}</button>`).join(''):'<p class="why">Nobody has an open issue.</p>');
+  /* patterns in the period */
+  const gs=group(f,'sub'),ms=Math.max(1,...gs.map(x=>x.t));
+  put('bSub',SUBS.map(s=>gs.find(x=>x.k===s)||{k:s,t:0}).sort((a,b)=>b.t-a.t).map(x=>`<button type="button" class="br" data-sub="${esc(x.k)}" aria-pressed="${sb===x.k}"><span class="t"><span>${esc(x.k)}</span><span>${plu(x.t,'issue')}</span></span>${bar(x,ms)}</button>`).join(''));
+  const rp=group(f,r=>norm(r.issue)).filter(x=>x.t>1),mr=Math.max(1,...rp.map(x=>x.t));
+  $('repC').hidden=!rp.length;$('heatC').classList.toggle('c12',!rp.length);
+  $('repW').textContent=rp.length?`${plu(rp.reduce((a,x)=>a+x.t,0),'issue')} of ${f.length} share a description with another one.`:'';
+  put('rep',rp.slice(0,6).map(x=>`<button type="button" class="br" data-q="${esc(x.label)}"><span class="t"><span>${esc(x.label)}</span><span>${x.t} times</span></span>${bar(x,mr)}</button>`).join(''));
+  const by=group(f,'bay').slice(0,8),cell=(b,s)=>f.filter(r=>r.bay===b&&r.sub===s).length,mh=Math.max(1,...by.flatMap(b=>SUBS.map(s=>cell(b.k,s))));
+  put('heat',`<div class="r"><span></span>${SUBS.map(s=>`<span class="h">${s.replace(' Sub','')}</span>`).join('')}</div>`+by.map(b=>`<div class="r"><span class="b" title="${esc(b.k)}">${esc(b.k)}</span>${SUBS.map(s=>{const c=cell(b.k,s),p=c?Math.round(14+c/mh*76):0;return c?`<button type="button" class="x" data-q="${esc(b.k)}" data-s="${s}" aria-label="${esc(b.k)}, ${s}: ${plu(c,'issue')}" style="background:color-mix(in srgb,var(--heat) ${p}%,var(--card));color:${p>60?'var(--heat-on)':'var(--ink)'}">${c}</button>`:'<span class="x" style="background:var(--sunk)"></span>'}).join('')}</div>`).join(''));
+  dash={f,isDay,keys:isDay?[...Array(24).keys()]:dayKeys(n),bucketOf:isDay?hrOf:r=>r.date};drawTrend();
 }
-$('act').onclick=e=>{const b=e.target.closest('.ar');if(b)openDrw(b.dataset.id)};
+$('v-dashboard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.id)openDrw(d.id);else if('all' in d)toRec({rSt:'Open',rType:$('fType').value,rSub:$('fSub').value});else if(d.day){range='day';syncRange();goDay(d.day)}else if('week' in d)document.querySelector('#range [data-d="7"]').click();
+  else if(d.pic)toRec({rPic:d.pic,rSt:'Open',rType:$('fType').value,rSub:$('fSub').value});else if(d.sub)pickF('fSub',d.sub);else if(d.q)toRec({q:d.q,rSub:d.s||$('fSub').value,rType:$('fType').value});else if(d.t&&b.classList.contains('st'))pickF('fType',d.t)});
+$('derrB').onclick=()=>load();
 let dash={f:[],keys:[],bucketOf:r=>r.date,isDay:false};
 const tF=$('trend'),tS=tF.querySelector('svg'),tTip=tF.querySelector('.tip');
-function drawTrend(){if($('v-dashboard').hidden)return;const W=tF.clientWidth,H=tF.clientHeight;if(!W)return;
-  const {f,keys}=dash,T=keys.map(k=>f.filter(r=>dash.bucketOf(r)===k&&tyOf(r)==='TQO').length),R=keys.map(k=>f.filter(r=>dash.bucketOf(r)===k&&tyOf(r)==='RT').length),A=keys.map(k=>f.filter(r=>dash.bucketOf(r)===k&&tyOf(r)==='AM').length),KL=k=>dash.isDay?String(k).padStart(2,'0')+':00':fmtD(k);
-  const mx=Math.max(4,...T.map((v,i)=>v+R[i]+A[i])),nice=Math.ceil(mx/4)*4,narrow=W<520,pl=28,pb=24,pt=8,iw=W-pl-4,ih=H-pb-pt,bw=iw/keys.length,y=v=>pt+ih-v/nice*ih;
-  let s='';for(let v=0;v<=nice;v+=nice/4)s+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v?'stroke-dasharray="3 4"':''}/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`;
-  const w=Math.max(2,Math.min(26,bw*.62)),r=Math.min(4,w/2);
-  keys.forEach((k,i)=>{const x=pl+i*bw+(bw-w)/2;if(T[i]+R[i]+A[i]){const top=y(T[i]+R[i]+A[i]),mid=y(T[i]),m2=y(T[i]+R[i]);s+=`<path d="M${x},${y(0)}V${top+r}q0,-${r} ${r},-${r}h${w-2*r}q${r},0 ${r},${r}V${y(0)}z" fill="var(--tqo)"/>`;if(R[i]+A[i])s+=`<path d="M${x},${mid}V${top+r}q0,-${r} ${r},-${r}h${w-2*r}q${r},0 ${r},${r}V${mid}z" fill="var(--rt)"/>`;if(A[i])s+=`<path d="M${x},${m2}V${top+r}q0,-${r} ${r},-${r}h${w-2*r}q${r},0 ${r},${r}V${m2}z" fill="var(--am)"/>`}});
-  const every=Math.ceil(keys.length/(narrow?4:9));keys.forEach((k,i)=>{if(i%every===0)s+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${esc(KL(k))}</text>`});
-  s+=`<rect id="hv" x="0" y="${pt}" width="${bw}" height="${ih}" fill="var(--ink)" opacity="0" rx="4"/>`;
-  if(!f.length)s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mut)" font-size="14">No issues in this period</text>`;
-  tS.innerHTML=s;
-  tF.onpointermove=e=>{const bx=tF.getBoundingClientRect(),i=Math.floor((e.clientX-bx.left-pl)/bw);if(i<0||i>=keys.length){tTip.style.opacity=0;return}const hv=tS.querySelector('#hv');hv.setAttribute('x',pl+i*bw);hv.setAttribute('opacity',.05);tTip.innerHTML=`<b>${esc(KL(keys[i]))}</b>TQO ${T[i]} · Road test ${R[i]} · After market ${A[i]}`;tTip.style.left=Math.min(Math.max(pl+i*bw+bw/2,70),W-70)+'px';tTip.style.top=(y(T[i]+R[i]+A[i])-8)+'px';tTip.style.opacity=1};
-  tF.onpointerleave=()=>{tTip.style.opacity=0;const hv=tS.querySelector('#hv');if(hv)hv.setAttribute('opacity',0)};
+function drawTrend(){if($('v-dashboard').hidden||!dash.f.length)return;const W=tF.clientWidth,H=tF.clientHeight;if(!W)return;
+  const {f,keys,isDay}=dash,N=keys.map(()=>({TQO:0,RT:0,AM:0,t:0})),ix=new Map(keys.map((k,i)=>[k,i]));f.forEach(r=>{const o=N[ix.get(dash.bucketOf(r))];if(o){o[tyOf(r)]++;o.t++}});
+  const KL=k=>isDay?String(k).padStart(2,'0')+':00':fmtD(k),nice=Math.max(4,Math.ceil(Math.max(...N.map(o=>o.t))/4)*4),pl=28,pb=26,pt=8,iw=W-pl-4,ih=H-pb-pt,bw=iw/keys.length,y=v=>pt+ih-v/nice*ih,w=Math.max(2,Math.min(24,bw*.62));
+  let s='';for(let v=0;v<=nice;v+=nice/4)s+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`;
+  const every=Math.ceil(keys.length/(W<520?4:8));
+  keys.forEach((k,i)=>{const x=pl+i*bw+(bw-w)/2,o=N[i],on=TK.filter(t=>o[t]);let c=0;on.forEach((t,j)=>{const y0=y(c)-(j?2:0),y1=y(c+=o[t]),r=j===on.length-1?Math.min(4,w/2,Math.max(0,y0-y1)):0;s+=`<path d="M${x},${y0}V${y1+r}q0,-${r} ${r},-${r}h${w-2*r}q${r},0 ${r},${r}V${y0}z" fill="${TC[t]}"/>`});
+    if(i%every===0)s+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(KL(k))}</text>`});
+  tS.innerHTML=s+`<rect id="hv" y="${pt}" width="${bw}" height="${ih}" fill="var(--ink)" opacity="0" rx="4"/>`;
+  $('trendT').textContent=isDay?'What time they happened':'When issues came in';
+  put('trendN',`<table><thead><tr><th>${isDay?'Hour':'Day'}</th>${TK.map(t=>`<th>${TL2[t]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${keys.map((k,i)=>N[i].t?`<tr><td>${esc(KL(k))}</td>${TK.map(t=>`<td>${N[i][t]}</td>`).join('')}<td>${N[i].t}</td></tr>`:'').join('')}</tbody></table>`);
+  const at=e=>Math.floor((e.clientX-tF.getBoundingClientRect().left-pl)/bw),hv=tS.querySelector('#hv'),off=()=>{tTip.style.opacity=0;hv.setAttribute('opacity',0)};
+  tF.onpointermove=e=>{const i=at(e);if(i<0||i>=keys.length)return off();const o=N[i];hv.setAttribute('x',pl+i*bw);hv.setAttribute('opacity',.06);tTip.innerHTML=`<b>${esc(KL(keys[i]))}: ${plu(o.t,'issue')}</b>${TK.filter(t=>o[t]).map(t=>TL2[t]+' '+o[t]).join(', ')}`;const tw=tTip.offsetWidth/2+4;tTip.style.left=Math.min(Math.max(pl+i*bw+bw/2,tw),W-tw)+'px';tTip.style.top=Math.max(54,y(o.t)-8)+'px';tTip.style.opacity=1};
+  tF.onpointerleave=off;
 }
-const pF=$('pareto'),pS=pF.querySelector('svg'),pTip=pF.querySelector('.tip');
-function drawPareto(){if($('v-dashboard').hidden)return;const W=pF.clientWidth,H=pF.clientHeight;if(!W)return;
-  const {f}=dash,g=group(f,r=>norm(r.issue)),top=g.slice(0,7),other=g.slice(7).reduce((a,x)=>a+x.t,0),items=top.map(x=>({l:x.label,t:x.t}));if(other)items.push({l:'Others',t:other});
-  if(!items.length){pS.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mut)" font-size="14">No issues in this period</text>`;return}
-  const tot=f.length,mx=items[0].t,pl=28,pr=36,pt=10,pb=26,iw=W-pl-pr,ih=H-pt-pb,bw=iw/items.length,y=v=>pt+ih-v/mx*ih,yp=p=>pt+ih-p/100*ih;
-  let s=`<line x1="${pl}" x2="${W-pr}" y1="${yp(80)}" y2="${yp(80)}" stroke="var(--sig)" stroke-dasharray="4 4"/><text x="${W-pr+6}" y="${yp(80)+4}" font-size="11" fill="var(--mut)">80%</text><text x="${W-pr+6}" y="${yp(100)+4}" font-size="11" fill="var(--mut)">100%</text><line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line2)"/><text x="${pl-8}" y="${y(mx)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${mx}</text>`;
-  let cum=0;const pts=[];items.forEach((it,i)=>{const w=Math.min(46,bw*.66),x=pl+i*bw+(bw-w)/2;s+=`<rect x="${x}" y="${y(it.t)}" width="${w}" height="${y(0)-y(it.t)}" rx="4" fill="${it.l==='Others'?'var(--line2)':'var(--ink2)'}" opacity=".85"/>`;cum+=it.t;pts.push([pl+i*bw+bw/2,yp(cum/tot*100)]);s+=`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${i<7?'#'+(i+1):'Oth.'}</text>`});
-  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--rt)" stroke-width="2"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--card)" stroke="var(--rt)" stroke-width="2"/>`).join('');
-  pS.innerHTML=s;let c2=0;const cums=items.map(it=>(c2+=it.t,Math.round(c2/tot*100)));
-  pF.onpointermove=e=>{const bx=pF.getBoundingClientRect(),i=Math.floor((e.clientX-bx.left-pl)/bw);if(i<0||i>=items.length){pTip.style.opacity=0;return}pTip.innerHTML=`<b>${esc(items[i].l.slice(0,48))}</b>${items[i].t} issues · cumulative ${cums[i]}%`;pTip.style.left=Math.min(Math.max(pl+i*bw+bw/2,110),W-110)+'px';pTip.style.top=(y(items[i].t)-8)+'px';pTip.style.opacity=1};
-  pF.onpointerleave=()=>pTip.style.opacity=0;
-}
-const figRO=new ResizeObserver(()=>{drawTrend();drawPareto()});figRO.observe(tF);figRO.observe(pF);
+new ResizeObserver(drawTrend).observe(tF);
 
 /* records */
 ['q','rType','rSub','rSt','rPic'].forEach(k=>$(k).oninput=renderRecords);
@@ -752,19 +801,19 @@ $('dSave').onclick=async()=>{if(!cur||!editing)return;const id=cur._id;
 $('dDel').onclick=async()=>{const b=$('dDel');if(!cur)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}const id=cur._id;try{await api('deleteIssue',id);rows=rows.filter(x=>x._id!==id);refresh();closeDrw();toast('Record deleted')}catch(err){toast('Could not delete: '+((err&&err.message)||'retry'))}};
 
 let scT;function refresh(){clearTimeout(scT);scT=setTimeout(()=>saveCache(),1500);datalists();renderSide();if(!$('v-dashboard').hidden)renderDash();if(!$('v-records').hidden)renderRecords();if(cur&&!editing){cur=rows.find(r=>r._id===cur._id)||null;cur?fillDrw():closeDrw()}}
-function status(t,c){$('conn').textContent=t;['dot','dot2'].forEach(d=>$(d).className='dot '+(c||''))}
+function status(t,c){if(ready||c==='bad')$('v-dashboard').classList.remove('dload');$('upd').textContent=c==='live'?t.replace('Live · updated','Updated'):c?'':t;$('derr').hidden=c!=='bad';if(c==='bad'){$('derrT').textContent='Can’t reach the data right now. '+(lastOk?'You are seeing what was saved at '+new Date(lastOk).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. ':'')+'It tries again every 30 seconds.';if(!ready){$('headline').textContent='No data to show yet';$('v-dashboard').classList.add('dload')}}$('conn').textContent=t;['dot','dot2'].forEach(d=>$(d).className='dot '+(c||''))}
 
 /* data */
 let loading=false,lastOk=0;
-async function load(){if(loading)return;loading=true;try{const r=await api('getIssues');rows=r||[];lastOk=Date.now();refresh();saveCache();status('Live · updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'live')}catch(err){status(err&&err.message==='Offline preview'?'Offline preview: entries are not saved.':'Can’t reach data: '+((err&&err.message)||'retry'),'bad')}loading=false}
+async function load(){if(loading)return;loading=true;try{const r=await api('getIssues');rows=r||[];ready=true;lastOk=Date.now();refresh();saveCache();status('Live · updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'live')}catch(err){status(err&&err.message==='Offline preview'?'Offline preview: entries are not saved.':'Can’t reach data: '+((err&&err.message)||'retry'),'bad')}loading=false}
 function saveCache(){try{const th={};let n=0;for(const r of rows){if(n>=20)break;if(TH[r._id]){th[r._id]=TH[r._id];n++}}localStorage.setItem('qm-cache',JSON.stringify({rows,thumbs:th,at:lastOk}))}catch{}}
 function boot(){let b=null;try{b=JSON.parse(localStorage.getItem('qm-cache')||'null')}catch{}
-  if(b&&Array.isArray(b.rows)){rows=b.rows;Object.assign(TH,b.thumbs||{});refresh();status('Updating…')}else status('Loading…');
-  loading=true;api('boot').then(d=>{rows=d.rows||[];Object.assign(TH,d.thumbs||{});lastOk=Date.now();loading=false;refresh();saveCache();status('Live · updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'live')}).catch(()=>{loading=false;load()});
+  if(b&&Array.isArray(b.rows)){rows=b.rows;ready=true;lastOk=b.at||0;Object.assign(TH,b.thumbs||{});refresh();status('Updating…')}else status('Loading…');
+  loading=true;api('boot').then(d=>{rows=d.rows||[];ready=true;Object.assign(TH,d.thumbs||{});lastOk=Date.now();loading=false;refresh();saveCache();status('Live · updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'live')}).catch(()=>{loading=false;load()});
   setInterval(load,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastOk>15000)load()})}
 preview();drawThumbs();route();renderSide();boot();
 /* auto-update: reload when a newer version of this page is published */
-const APPV='20261204b';
+const APPV='20261226a';
 function checkUpdate(){if(document.hidden)return;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;let done='';try{done=sessionStorage.getItem('qm-upd')||''}catch{}if(done===m[1])return;
   const busy=editing||$('issue').value.trim()||photos.length||$('bay')===document.activeElement||$('maker')===document.activeElement;if(busy)return;try{sessionStorage.setItem('qm-upd',m[1])}catch{}location.reload()}).catch(()=>{})}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
