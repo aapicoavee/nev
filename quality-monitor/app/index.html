@@ -413,20 +413,21 @@ td .ti div{overflow:hidden}td .ti b{font-weight:600;display:block;overflow:hidde
 </section>
 
 <section id="v-ftt" hidden>
-  <div class="ph"><div><h1>Key in FTT</h1><p>One entry for each shift. It shows on the Today page of the NEV monitor.</p></div></div>
+  <div class="ph"><div><h1>Key in line off and FTT</h1><p>One entry for each shift. It shows on the Today page of the NEV monitor.</p></div></div>
   <div class="kin">
     <form class="card" id="ff" novalidate>
       <div class="grp fl">
         <div class="f"><label for="fDate">Date</label><input id="fDate" type="date"></div>
         <div class="f"><label>Shift <i>*</i></label><div class="seg fsh" id="fShift" role="group" aria-label="Shift"><button type="button" data-s="A" aria-pressed="false">Shift A</button><button type="button" data-s="B" aria-pressed="false">Shift B</button></div></div>
-        <div class="f full"><label for="fMade">Cars produced <i>*</i></label><input id="fMade" inputmode="numeric" maxlength="4" placeholder="e.g. 80" autocomplete="off"></div>
+        <div class="f"><label for="fTgt">Line off target <i>*</i></label><input id="fTgt" inputmode="numeric" maxlength="4" placeholder="e.g. 80" autocomplete="off"></div>
+        <div class="f"><label for="fMade">Line off actual <i>*</i></label><input id="fMade" inputmode="numeric" maxlength="4" placeholder="e.g. 80" autocomplete="off"></div>
         <div class="f"><label for="fAvee">Cars failed because of AVEE</label><input id="fAvee" inputmode="numeric" maxlength="4" value="0" autocomplete="off"></div>
         <div class="f"><label for="fMain">Cars failed because of main line</label><input id="fMain" inputmode="numeric" maxlength="4" value="0" autocomplete="off"></div>
         <p class="full fhint">Count each car once. If AVEE caused any part of it, count it under AVEE.</p>
         <div class="f full"><label for="fNote">What failed</label><input id="fNote" placeholder="Optional" autocomplete="off"></div>
         <div class="f full"><label for="fBy">Your name <i>*</i></label><input id="fBy" autocomplete="name"></div>
       </div>
-      <div class="actions"><span class="err" id="fErr" role="alert"></span><button class="btn" id="fSave" type="submit">Save FTT</button></div>
+      <div class="actions"><span class="err" id="fErr" role="alert"></span><button class="btn" id="fSave" type="submit">Save</button></div>
     </form>
     <div class="fside">
       <div class="card fres"><div><span>FTT AVEE</span><b id="frA">–</b><small>Main line failures don't count</small></div><div><span>FTT NEV</span><b id="frN">–</b><small>Every failed car counts</small></div></div>
@@ -554,18 +555,18 @@ let fttRows=[],fSh='';
 const fN=id=>{const v=$(id).value.trim();return /^\d+$/.test(v)?+v:null},pct=(ok,t)=>ok===t?'100%':(Math.floor(ok/t*1000)/10).toFixed(1)+'%';
 function fShift(s){fSh=s;$('fShift').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))}
 function fCalc(){const m=fN('fMade'),a=fN('fAvee'),n=fN('fMain'),ok=m>0&&a!==null&&n!==null&&a+n<=m;$('frA').textContent=ok?pct(m-a,m):'–';$('frN').textContent=ok?pct(m-a-n,m):'–'}
-function fFill(r){$('fMade').value=r?r.made:'';$('fAvee').value=r?r.avee:0;$('fMain').value=r?r.main:0;$('fNote').value=r?r.note:'';$('fErr').textContent='';fCalc()}
+function fFill(r){$('fTgt').value=(r&&r.target)||fttRows.find(x=>x.shift===fSh&&x.target)?.target||'';$('fMade').value=r?r.made:'';$('fAvee').value=r?r.avee:0;$('fMain').value=r?r.main:0;$('fNote').value=r?r.note:'';$('fErr').textContent='';fCalc()}
 const fFind=()=>fttRows.find(r=>r.date===$('fDate').value&&r.shift===fSh);
-function fDraw(){$('fList').innerHTML=fttRows.length?fttRows.slice(0,10).map(r=>`<button type="button" class="fr" data-d="${esc(r.date)}" data-s="${esc(r.shift)}"><span><b>${esc(fmtD(r.date))}, Shift ${esc(r.shift)}</b><small>${r.made} cars, ${r.avee} AVEE, ${r.main} main line</small></span><span><b>${pct(r.made-r.avee,r.made)}</b><small>AVEE</small></span><span><b>${pct(r.made-r.avee-r.main,r.made)}</b><small>NEV</small></span></button>`).join(''):'<p class="fhint">No entries yet.</p>'}
+function fDraw(){$('fList').innerHTML=fttRows.length?fttRows.slice(0,10).map(r=>`<button type="button" class="fr" data-d="${esc(r.date)}" data-s="${esc(r.shift)}"><span><b>${esc(fmtD(r.date))}, Shift ${esc(r.shift)}</b><small>${r.made}${r.target?' of '+r.target:''} cars, ${r.avee} AVEE, ${r.main} main line</small></span><span><b>${pct(r.made-r.avee,r.made)}</b><small>AVEE</small></span><span><b>${pct(r.made-r.avee-r.main,r.made)}</b><small>NEV</small></span></button>`).join(''):'<p class="fhint">No entries yet.</p>'}
 async function fLoad(){if(!$('fDate').value)$('fDate').value=today();$('fDate').max=today();try{$('fBy').value=$('fBy').value||localStorage.getItem('qm-fby')||''}catch{}fDraw();try{fttRows=await api('getFtt');fDraw()}catch(e){$('fErr').textContent='Could not load earlier entries. '+e.message}}
 $('fShift').onclick=e=>{const b=e.target.closest('button');if(b){fShift(b.dataset.s);fFill(fFind())}};
 $('fDate').onchange=()=>fFill(fFind());['fMade','fAvee','fMain'].forEach(i=>$(i).oninput=fCalc);
 $('fList').onclick=e=>{const b=e.target.closest('.fr');if(!b)return;$('fDate').value=b.dataset.d;fShift(b.dataset.s);fFill(fFind());$('ff').scrollIntoView({block:'start'})};
-$('ff').onsubmit=async e=>{e.preventDefault();const m=fN('fMade'),a=fN('fAvee'),n=fN('fMain'),by=$('fBy').value.trim();
-  const er=!$('fDate').value?'Pick the date.':!fSh?'Choose Shift A or Shift B.':!m?'Enter how many cars were produced.':a===null||n===null?'Failed cars must be a number. Use 0 if none.':a+n>m?'Failed cars cannot be more than cars produced.':!by?'Enter your name.':'';
+$('ff').onsubmit=async e=>{e.preventDefault();const g=fN('fTgt'),m=fN('fMade'),a=fN('fAvee'),n=fN('fMain'),by=$('fBy').value.trim();
+  const er=!$('fDate').value?'Pick the date.':!fSh?'Choose Shift A or Shift B.':!g?'Enter the line off target.':!m?'Enter the actual line off.':a===null||n===null?'Failed cars must be a number. Use 0 if none.':a+n>m?'Failed cars cannot be more than the actual line off.':!by?'Enter your name.':'';
   $('fErr').textContent=er;if(er)return;const b=$('fSave');b.disabled=true;b.textContent='Saving…';
-  try{fttRows=await api('saveFtt',{date:$('fDate').value,shift:fSh,made:m,avee:a,main:n,note:$('fNote').value.trim(),by});try{localStorage.setItem('qm-fby',by)}catch{}fDraw();toast('FTT saved')}catch(x){$('fErr').textContent='Not saved. '+x.message}
-  b.disabled=false;b.textContent='Save FTT'};
+  try{fttRows=await api('saveFtt',{date:$('fDate').value,shift:fSh,target:g,made:m,avee:a,main:n,note:$('fNote').value.trim(),by});try{localStorage.setItem('qm-fby',by)}catch{}fDraw();toast('Line off and FTT saved')}catch(x){$('fErr').textContent='Not saved. '+x.message}
+  b.disabled=false;b.textContent='Save'};
 
 /* routing */
 const views=['key-in','ftt','dashboard','records'];
@@ -861,7 +862,7 @@ function boot(){let b=null;try{b=JSON.parse(localStorage.getItem('qm-cache')||'n
   setInterval(load,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastOk>15000)load()})}
 preview();drawThumbs();route();renderSide();boot();
 /* auto-update: reload when a newer version of this page is published */
-const APPV='20261230a';
+const APPV='20261230b';
 function checkUpdate(){if(document.hidden)return;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APPV='([^']+)'/);if(!m||m[1]===APPV)return;let done='';try{done=sessionStorage.getItem('qm-upd')||''}catch{}if(done===m[1])return;
   const busy=editing||$('issue').value.trim()||photos.length||$('bay')===document.activeElement||$('maker')===document.activeElement;if(busy)return;try{sessionStorage.setItem('qm-upd',m[1])}catch{}location.reload()}).catch(()=>{})}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
